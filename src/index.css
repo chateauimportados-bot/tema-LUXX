@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-gold: #D4AF37;
+  --color-primary-black: #000000;
+  --color-warm-beige: #F5F5F4;
+  --color-soft-gray: #E5E7EB;
+  
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+  
+  --animate-reveal: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(30px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+:root {
+  --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F5E6AD 50%, #B8860B 100%);
+}
+
+body {
+  @apply font-body bg-white text-primary-black antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+.luxury-link {
+  @apply relative overflow-hidden inline-block transition-colors duration-500;
+}
+
+.luxury-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-[1px] bg-luxury-gold origin-right scale-x-0 transition-transform duration-500 ease-out;
+}
+
+.luxury-link:hover::after {
+  @apply origin-left scale-x-100;
+}
+

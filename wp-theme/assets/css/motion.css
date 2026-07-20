@@ -1,0 +1,157 @@
+/* 
+ * LUXX MOTION DESIGN SYSTEM - CSS Variables & Utilities 
+ * Handles Hover states, Skeletons and CSS transitions.
+ */
+
+:root {
+    --luxx-ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+    --luxx-ease-entrance: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --luxx-duration-fast: 250ms;
+    --luxx-duration-medium: 500ms;
+    --luxx-duration-slow: 700ms;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Header States */
+.site-header {
+    transition: background-color var(--luxx-duration-medium) var(--luxx-ease-standard),
+                box-shadow var(--luxx-duration-medium) var(--luxx-ease-standard),
+                backdrop-filter var(--luxx-duration-medium) var(--luxx-ease-standard),
+                padding var(--luxx-duration-medium) var(--luxx-ease-standard);
+}
+
+.site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Buttons */
+.btn {
+    transition: background-color var(--luxx-duration-fast) var(--luxx-ease-standard),
+                color var(--luxx-duration-fast) var(--luxx-ease-standard),
+                box-shadow var(--luxx-duration-fast) var(--luxx-ease-standard),
+                transform var(--luxx-duration-fast) var(--luxx-ease-standard);
+    will-change: transform, box-shadow;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Cards */
+.luxx-card {
+    transition: transform var(--luxx-duration-medium) var(--luxx-ease-standard),
+                box-shadow var(--luxx-duration-medium) var(--luxx-ease-standard);
+    will-change: transform, box-shadow;
+}
+
+.luxx-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+.luxx-card .luxx-card-img {
+    transition: transform var(--luxx-duration-slow) var(--luxx-ease-standard);
+    will-change: transform;
+}
+
+.luxx-card:hover .luxx-card-img {
+    transform: scale(1.03); /* Cerca de 3% */
+}
+
+/* Image Swap with Fade on Hover */
+.luxx-img-swap {
+    position: relative;
+    overflow: hidden;
+}
+.luxx-img-swap .img-secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    object-fit: cover;
+    transition: opacity var(--luxx-duration-medium) var(--luxx-ease-standard);
+}
+.luxx-card:hover .luxx-img-swap .img-secondary {
+    opacity: 1;
+}
+
+/* Images Default Fade-in */
+img.luxx-lazy {
+    opacity: 0;
+    transition: opacity var(--luxx-duration-medium) var(--luxx-ease-standard);
+}
+img.luxx-lazy.is-loaded {
+    opacity: 1;
+}
+
+/* Page Transition Overlay */
+.luxx-page-transition {
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity var(--luxx-duration-slow) var(--luxx-ease-entrance);
+}
+.is-loaded .luxx-page-transition {
+    opacity: 0;
+}
+
+/* Skeleton Loading */
+.luxx-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #fafafa 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: luxxSkeletonShimmer 1.5s infinite var(--luxx-ease-standard);
+    border-radius: 4px;
+}
+
+@keyframes luxxSkeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Cart & Overlays Basics */
+.luxx-mini-cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    z-index: 1000;
+    transform: translateX(100%);
+    box-shadow: -4px 0 32px rgba(0,0,0,0.06);
+    will-change: transform;
+}
+
+.luxx-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+    opacity: 0;
+    display: none;
+    backdrop-filter: blur(4px);
+    will-change: opacity;
+}
